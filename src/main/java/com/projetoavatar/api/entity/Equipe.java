@@ -13,7 +13,8 @@ public class Equipe {
     private  Long id;
     @Column(name = "team_key", unique = true, nullable = false)
     private String teamKey;
-    @Column(name = "lutadores", nullable = false)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "equipe_id")
     private List<Lutador> lutadores = new ArrayList<>();
     @Column (name = "nome_equipe", nullable = false)
     private String nome;
