@@ -4,32 +4,52 @@ import com.projetoavatar.api.enums.Elemento;
 import com.projetoavatar.api.enums.Habilidade;
 import jakarta.persistence.*;
 import lombok.*;
-import org.aspectj.apache.bcel.generic.Type;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_lutador")
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-@Getter
-@Setter
 public class Lutador {
+
+    private static final Set<Integer> VALORES_PERMITIDOS = Set.of(50, 60, 70, 85, 100);
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
+
     @Column(name = "nome_lutador", nullable = false)
     private String nome;
+
     @Enumerated(EnumType.STRING)
     private Elemento elemento;
 
     @ElementCollection
     @CollectionTable(name = "lutador_habilidades", joinColumns = @JoinColumn(name = "lutador_id"))
     @MapKeyEnumerated(EnumType.STRING)
-    @MapKeyColumn(name = "habilidades", length = 20)
+    @MapKeyColumn(name = "habilidade", length = 20)
     @Column(name = "valor", nullable = false)
     private Map<Habilidade, Integer> habilidades = new HashMap<>();
-}
 
+    @ElementCollection
+    @CollectionTable(name = "lutador_ordem_combate", joinColumns = @JoinColumn(name = "lutador_id"))
+    @Enumerated(EnumType.STRING)
+    @OrderColumn(name = "posicao")
+    @Column(name = "habilidade", length = 20)
+    private List<Habilidade> ordemCombate = new ArrayList<>();
+
+    public boolean definirHabilidade(Habilidade habilidade, int valor) {
+        if (!VALORES_PERMITIDOS.contains(valor) || habilidades.containsValue(valor)) {
+            return false;
+        }
+        habilidades.put(habilidade, valor);
+        return true;
+    }
+
+}
