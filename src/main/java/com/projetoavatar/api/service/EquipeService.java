@@ -1,5 +1,7 @@
 package com.projetoavatar.api.service;
 
+import com.projetoavatar.api.controller.DTOs.EquipeRequest;
+import com.projetoavatar.api.controller.DTOs.EquipeResponse;
 import com.projetoavatar.api.entity.Equipe;
 import com.projetoavatar.api.entity.Lutador;
 import com.projetoavatar.api.repository.EquipeRepository;
@@ -19,11 +21,11 @@ public class EquipeService {
     }
 
     @Transactional
-    public Equipe criarEquipe(Equipe equipe) {
-        if (equipe.getLutadores().size() > 3) {
+    public EquipeResponse criarEquipe(EquipeRequest equipe) {
+        if (equipe.lutadores().size() > 3) {
             throw new IllegalArgumentException("A equipe não pode ter mais de 3 lutadores.");
         }
-        return equipeRepository.save(equipe);
+        equipeRepository.save(equipe);
     }
 
     @Transactional
