@@ -1,21 +1,31 @@
 package com.projetoavatar.api.service;
 
+import com.projetoavatar.api.controller.DTOs.EquipeRequest;
+import com.projetoavatar.api.controller.DTOs.LutadorRequest;
 import com.projetoavatar.api.entity.Equipe;
 import com.projetoavatar.api.entity.Lutador;
+import com.projetoavatar.api.enums.Habilidade;
 import com.projetoavatar.api.repository.EquipeRepository;
 import com.projetoavatar.api.repository.LutadorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpClientErrorException;
+
+import java.util.List;
 
 @Service
 public class EquipeService {
 
     private final EquipeRepository equipeRepository;
     private final LutadorRepository lutadorRepository;
+    private final ArenaClient arenaClient;
 
-    public EquipeService(EquipeRepository equipeRepository, LutadorRepository lutadorRepository) {
+    public EquipeService(EquipeRepository equipeRepository,
+                         LutadorRepository lutadorRepository,
+                         ArenaClient arenaClient) {
         this.equipeRepository = equipeRepository;
         this.lutadorRepository = lutadorRepository;
+        this.arenaClient = arenaClient;
     }
 
     @Transactional
@@ -27,14 +37,13 @@ public class EquipeService {
     }
 
     @Transactional
-    public Equipe adicionarLutadorNaEquipe(String teamKey, Long lutadorId) throws Throwable {
+    public Equipe adicionarLutadorNaEquipe(String teamKey, Long lutadorId) {
         Equipe equipe = equipeRepository.findByTeamKey(teamKey)
                 .orElseThrow(() -> new RuntimeException("Equipe não encontrada"));
 
         Lutador lutador = lutadorRepository.findById(lutadorId)
                 .orElseThrow(() -> new RuntimeException("Lutador não encontrado"));
 
-        // Usa a regra de negócio que você já colocou na entidade
         boolean adicionado = equipe.adicionar(lutador);
 
         if (!adicionado) {
@@ -42,5 +51,46 @@ public class EquipeService {
         }
 
         return equipeRepository.save(equipe);
+    }
+
+    @Transactional(readOnly = true)
+    public String enviarParaArena(String teamKey) {
+        Equipe equipe = equipeRepository.findByTeamKey(teamKey)
+                .orElseThrow(() -> new RuntimeException("Equipe não encontrada"));
+
+        var lutadores = equipe.getLutadores().stream()
+                .map(l -> new LutadorRequest(
+                        l.getNome(),
+                        l.getElemento(),
+                        l.getHabilidades(),
+                        l.getOrdemCombate()))
+                .toList();
+
+        EquipeRequest request = new EquipeRequest(equipe.getNome(), equipe.getTeamKey(), lutadores);
+
+        try {
+            return arenaClient.enviarEquipe(request);
+        } catch (HttpClientErrorException e) {
+            throw new IllegalStateException(
+                    "Arena recusou (" + e.getStatusCode() + "): " + e.getResponseBodyAsString());
+        }
+    }
+
+    public String editarLutadorNaArena(Long arenaId, String teamKey, LutadorRequest dados) {
+        try {
+            return arenaClient.atualizarLutador(arenaId, teamKey, dados);
+        } catch (HttpClientErrorException e) {
+            throw new IllegalStateException(
+                    "Arena recusou (" + e.getStatusCode() + "): " + e.getResponseBodyAsString());
+        }
+    }
+
+    public String editarOrdemNaArena(Long arenaId, String teamKey, List<Habilidade> ordem) {
+        try {
+            return arenaClient.atualizarOrdemCombate(arenaId, teamKey, ordem);
+        } catch (HttpClientErrorException e) {
+            throw new IllegalStateException(
+                    "Arena recusou (" + e.getStatusCode() + "): " + e.getResponseBodyAsString());
+        }
     }
 }
