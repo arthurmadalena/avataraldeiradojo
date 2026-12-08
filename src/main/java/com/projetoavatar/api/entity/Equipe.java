@@ -2,6 +2,7 @@ package com.projetoavatar.api.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.List;
 @Table(name = "equipes")
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class Equipe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

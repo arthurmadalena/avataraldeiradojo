@@ -15,8 +15,7 @@ import java.util.Set;
 @Table(name = "tb_lutador")
 @NoArgsConstructor
 @AllArgsConstructor
-@Getter
-@Setter
+@Data
 public class Lutador {
 
     private static final Set<Integer> VALORES_PERMITIDOS = Set.of(50, 60, 70, 85, 100);
