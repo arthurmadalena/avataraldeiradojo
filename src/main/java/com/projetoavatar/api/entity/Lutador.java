@@ -1,6 +1,7 @@
 package com.projetoavatar.api.entity;
 
 import com.projetoavatar.api.enums.Elemento;
+import com.projetoavatar.api.enums.Habilidade;
 import jakarta.persistence.*;
 import lombok.*;
 import org.aspectj.apache.bcel.generic.Type;
