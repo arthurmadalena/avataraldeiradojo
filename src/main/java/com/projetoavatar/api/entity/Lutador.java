@@ -14,6 +14,7 @@ import java.util.Set;
 @Entity
 @Table(name = "tb_lutador")
 @AllArgsConstructor
+@NoArgsConstructor
 @Getter@Setter
 @Data
 public class Lutador {
@@ -32,6 +33,8 @@ public class Lutador {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "equipe_id", nullable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Equipe equipe;
 
     @ElementCollection
@@ -48,7 +51,12 @@ public class Lutador {
     @Column(name = "habilidade", length = 20)
     private List<Habilidade> ordemCombate = new ArrayList<>();
 
-    public Lutador(String nome, Elemento elemento, Map<Habilidade, Integer> habilidades, List<Habilidade> habilidades1) {
+    public Lutador(String nome, Elemento elemento,
+                   Map<Habilidade, Integer> habilidades, List<Habilidade> ordemCombate) {
+        this.nome = nome;
+        this.elemento = elemento;
+        this.habilidades = new HashMap<>(habilidades);
+        this.ordemCombate = new ArrayList<>(ordemCombate);
     }
 
     public boolean definirHabilidade(Habilidade habilidade, int valor) {

@@ -19,19 +19,21 @@ public class Equipe {
     private  Long id;
     @Column(name = "team_key", unique = true, nullable = false)
     private String teamKey;
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "equipe_id")
+    @OneToMany(mappedBy = "equipe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lutador> lutadores = new ArrayList<>();
     @Column (name = "nome_equipe", nullable = false)
-    private String nome;
+    private String nomeEquipe;
 
-    public Equipe(String nome, String s) {
+    public Equipe(String nomeEquipe, String teamKey) {
+        this.nomeEquipe = nomeEquipe;
+        this.teamKey = teamKey;
     }
 
-    public boolean adicionar(Lutador lutador){
-        if(lutadores.size() >= 3){
+    public boolean adicionar(Lutador lutador) {
+        if (lutadores.size() >= 3) {
             return false;
         }
+        lutador.setEquipe(this);   // linha que faltava
         lutadores.add(lutador);
         return true;
     }

@@ -37,7 +37,7 @@ public class EquipeService {
         if (equipes.existsByTeamKey(req.teamKey()))
             throw new ApiException(HttpStatus.CONFLICT, "teamKey ja cadastrada");
 
-        Equipe equipe = new Equipe(req.nome(), req.teamKey());
+        Equipe equipe = new Equipe(req.nomeEquipe(), req.teamKey());
         req.lutadores().forEach(l -> equipe.adicionar(novoLutador(l)));
         return EquipeResponse.de(equipes.save(equipe));
     }

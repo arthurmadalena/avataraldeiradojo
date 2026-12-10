@@ -14,9 +14,10 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(e.getStatus()).body(Map.of("mensagem", e.getMessage()));
     }
 
-    // JSON mal escrito ou enum invalido (ex.: "ÁGUA", "METAL")
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, String>> json(HttpMessageNotReadableException e) {
-        return ResponseEntity.badRequest().body(Map.of("mensagem", "JSON, elemento ou habilidade invalido"));
+        return ResponseEntity.badRequest().body(Map.of(
+                "mensagem", "JSON, elemento ou habilidade invalido",
+                "detalhe", String.valueOf(e.getMostSpecificCause().getMessage())));
     }
 }

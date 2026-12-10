@@ -15,7 +15,7 @@ public class ValidadorEquipe {
     private static final Set<Integer> VALORES = Set.of(50, 60, 70, 85, 100);
 
     public void validar(EquipeRequest e) {
-        exigir(e.nome() != null && !e.nome().isBlank(), "Nome da equipe obrigatorio");
+        exigir(e.nomeEquipe() != null && !e.nomeEquipe().isBlank(), "Nome da equipe obrigatorio");
         exigir(e.teamKey() != null && e.teamKey().length() >= 4 && e.teamKey().length() <= 40,
                 "teamKey deve ter de 4 a 40 caracteres");
         exigir(e.lutadores() != null && e.lutadores().size() == 3, "A equipe deve ter exatamente 3 lutadores");

@@ -1,0 +1,27 @@
+{
+  "nome": "Claudetes",
+  "teamKey": "ClauVatar",
+  "lutadores": [
+    {
+      "nome": "Claudio do Fogo",
+      "elemento": "FOGO",
+      "habilidades": { "FORCA": 100, "VELOCIDADE": 60, "STAMINA": 85,
+        "INTELIGENCIA": 70, "DOMINIO_TECNICA": 50 },
+      "ordemCombate": ["FORCA", "STAMINA", "INTELIGENCIA"]
+    },
+    {
+      "nome": "Claudia da Agua",
+      "elemento": "AGUA",
+      "habilidades": { "FORCA": 60, "VELOCIDADE": 70, "STAMINA": 50,
+        "INTELIGENCIA": 100, "DOMINIO_TECNICA": 85 },
+      "ordemCombate": ["DOMINIO_TECNICA", "INTELIGENCIA", "VELOCIDADE"]
+    },
+    {
+      "nome": "Claudemir da Terra",
+      "elemento": "TERRA",
+      "habilidades": { "FORCA": 50, "VELOCIDADE": 85, "STAMINA": 100,
+        "INTELIGENCIA": 60, "DOMINIO_TECNICA": 70 },
+      "ordemCombate": ["VELOCIDADE", "STAMINA", "DOMINIO_TECNICA"]
+    }
+  ]
+}

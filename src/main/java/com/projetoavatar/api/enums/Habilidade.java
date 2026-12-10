@@ -1,6 +1,6 @@
 package com.projetoavatar.api.enums;
 
 public enum Habilidade {
-    FORCA, VELOCIDAE, ESTAMINA, INTELIGENCIA, DOMINIO_TECNICA
+    FORCA, VELOCIDADE, STAMINA, INTELIGENCIA, DOMINIO_TECNICA
 
 }
