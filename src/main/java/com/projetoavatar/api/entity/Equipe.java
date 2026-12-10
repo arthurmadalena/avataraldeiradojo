@@ -25,6 +25,9 @@ public class Equipe {
     @Column (name = "nome_equipe", nullable = false)
     private String nome;
 
+    public Equipe(String nome, String s) {
+    }
+
     public boolean adicionar(Lutador lutador){
         if(lutadores.size() >= 3){
             return false;

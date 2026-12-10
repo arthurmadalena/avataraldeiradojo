@@ -13,8 +13,8 @@ import java.util.Set;
 
 @Entity
 @Table(name = "tb_lutador")
-@NoArgsConstructor
 @AllArgsConstructor
+@Getter@Setter
 @Data
 public class Lutador {
 
@@ -30,6 +30,10 @@ public class Lutador {
     @Enumerated(EnumType.STRING)
     private Elemento elemento;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "equipe_id", nullable = false)
+    private Equipe equipe;
+
     @ElementCollection
     @CollectionTable(name = "lutador_habilidades", joinColumns = @JoinColumn(name = "lutador_id"))
     @MapKeyEnumerated(EnumType.STRING)
@@ -43,6 +47,9 @@ public class Lutador {
     @OrderColumn(name = "posicao")
     @Column(name = "habilidade", length = 20)
     private List<Habilidade> ordemCombate = new ArrayList<>();
+
+    public Lutador(String nome, Elemento elemento, Map<Habilidade, Integer> habilidades, List<Habilidade> habilidades1) {
+    }
 
     public boolean definirHabilidade(Habilidade habilidade, int valor) {
         if (!VALORES_PERMITIDOS.contains(valor) || habilidades.containsValue(valor)) {

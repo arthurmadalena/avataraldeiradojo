@@ -4,6 +4,9 @@ import java.util.List;
 
 import com.projetoavatar.api.controller.DTOs.EquipeRequest;
 import com.projetoavatar.api.controller.DTOs.EquipeResponse;
+import com.projetoavatar.api.controller.DTOs.LutadorRequest;
+import com.projetoavatar.api.controller.DTOs.LutadorResponse;
+import com.projetoavatar.api.enums.Habilidade;
 import com.projetoavatar.api.service.EquipeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +24,7 @@ public class EquipeController {
     @PostMapping("/equipes")
     @ResponseStatus(HttpStatus.CREATED)
     public EquipeResponse criar(@RequestHeader(KEY) String chave, @RequestBody EquipeRequest req) {
-        return service.criarEquipe(req);
+        return service.criar(req.teamKey(), req);
     }
 
     @GetMapping("/equipes")
